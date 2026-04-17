@@ -1,0 +1,88 @@
+diff bet props and state 
+
+
+state -> is mutable 
+
+props(properties) is immutalbe
+ parent->child->subchild
+(PropsDrilling) most important question in interview 
+
+
+what is fragment?
+
+
+what is contextAPI -> for small level 
+Redux 
+React Query 
+RTK Query  
+
+What is Hooks 
+
+UseState
+props 
+useEffect --> To handle side iffects (only call once) 
+              if there is not dependency area then what happened 
+              1.[] only once 2.[count] per Count 3.blanck -> every render(never use) 
+
+find -> is gives firts elements that pass the given condition in array elements 
+
+
+most important interview question is (Async and Await);
+
+what is useEffect why we use it? 
+
+splice and slice 
+
+
+what is dependencies 
+why we use route
+   -> it change only component 
+
+
+
+conditional rending (useNavigate) 
+
+diff between state and props 
+
+context api 
+
+1.create context 
+2.provider to pass data 
+3.use Context 
+
+
+Most important questns-> Debounces, Throtling
+
+
+REACT QUERY
+
+
+useForm hook 
+
+register 
+handleSubmit, 
+reset 
+
+true false in my code
+
+data in form submit
+
+
+controle component 
+uncontrole component -> gives errors after submit the form 
+
+
+post 
+get 
+patch 
+push 
+Delete 
+
+
+questions on 
+zod 
+validation 
+getquery 
+
+what is env file 
+   -> contain only hidden information 

@@ -1,0 +1,216 @@
+// import { useState } from 'react'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
+// import heroImg from './assets/hero.png'
+// import './App.css'
+
+// function App() {
+//   const [count, setCount] = useState(0)
+
+//   return (
+//     <>
+//       <section id="center">
+//         <div className="hero">
+//           <img src={heroImg} className="base" width="170" height="179" alt="" />
+//           <img src={reactLogo} className="framework" alt="React logo" />
+//           <img src={viteLogo} className="vite" alt="Vite logo" />
+//         </div>
+//         <div>
+//           <h1>Get started</h1>
+//           <p>
+//             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+//           </p>
+//         </div>
+//         <button
+//           className="counter"
+//           onClick={() => setCount((count) => count + 1)}
+//         >
+//           Count is {count}
+//         </button>
+//       </section>
+
+//       <div className="ticks"></div>
+
+//       <section id="next-steps">
+//         <div id="docs">
+//           <svg className="icon" role="presentation" aria-hidden="true">
+//             <use href="/icons.svg#documentation-icon"></use>
+//           </svg>
+//           <h2>Documentation</h2>
+//           <p>Your questions, answered</p>
+//           <ul>
+//             <li>
+//               <a href="https://vite.dev/" target="_blank">
+//                 <img className="logo" src={viteLogo} alt="" />
+//                 Explore Vite
+//               </a>
+//             </li>
+//             <li>
+//               <a href="https://react.dev/" target="_blank">
+//                 <img className="button-icon" src={reactLogo} alt="" />
+//                 Learn more
+//               </a>
+//             </li>
+//           </ul>
+//         </div>
+//         <div id="social">
+//           <svg className="icon" role="presentation" aria-hidden="true">
+//             <use href="/icons.svg#social-icon"></use>
+//           </svg>
+//           <h2>Connect with us</h2>
+//           <p>Join the Vite community</p>
+//           <ul>
+//             <li>
+//               <a href="https://github.com/vitejs/vite" target="_blank">
+//                 <svg
+//                   className="button-icon"
+//                   role="presentation"
+//                   aria-hidden="true"
+//                 >
+//                   <use href="/icons.svg#github-icon"></use>
+//                 </svg>
+//                 GitHub
+//               </a>
+//             </li>
+//             <li>
+//               <a href="https://chat.vite.dev/" target="_blank">
+//                 <svg
+//                   className="button-icon"
+//                   role="presentation"
+//                   aria-hidden="true"
+//                 >
+//                   <use href="/icons.svg#discord-icon"></use>
+//                 </svg>
+//                 Discord
+//               </a>
+//             </li>
+//             <li>
+//               <a href="https://x.com/vite_js" target="_blank">
+//                 <svg
+//                   className="button-icon"
+//                   role="presentation"
+//                   aria-hidden="true"
+//                 >
+//                   <use href="/icons.svg#x-icon"></use>
+//                 </svg>
+//                 X.com
+//               </a>
+//             </li>
+//             <li>
+//               <a href="https://bsky.app/profile/vite.dev" target="_blank">
+//                 <svg
+//                   className="button-icon"
+//                   role="presentation"
+//                   aria-hidden="true"
+//                 >
+//                   <use href="/icons.svg#bluesky-icon"></use>
+//                 </svg>
+//                 Bluesky
+//               </a>
+//             </li>
+//           </ul>
+//         </div>
+//       </section>
+
+//       <div className="ticks"></div>
+//       <section id="spacer"></section>
+//     </>
+//   )
+// }
+
+// export default App
+// import Header from './Header';
+// import Footer from './Footer';
+
+
+// import React, { useState } from 'react';
+// import Header from './Header';
+// import UserData from './userData';
+// import { Route } from 'react-router-dom';
+
+// const App = () => {
+//   const [count, setCount] = useState(0);
+
+//   const increaseCount = () => {
+//     setCount(count + 1);
+//   };
+
+//   const decreaseCount = () => {
+//     setCount(count - 1);
+//   };
+
+//   const resetBtn = () => {
+//     setCount(0); 
+//   }
+
+//   const handleAlert = () => {
+//     alert("Button Clicked!")
+//   }
+
+//   return (
+//     <div>
+//       <button onClick={increaseCount}>Increase</button>
+//       <p>{count}</p>
+//       <button onClick={decreaseCount}>Decrease</button>
+//       <button onClick = {handleAlert}>Button</button>
+//       <button  onClick = {resetBtn}>Reset</button>
+    
+
+//     </div>
+//   );
+// };
+
+// export default App;
+
+
+
+import React, { useState } from 'react';
+
+// import { Routes, Route } from "react-router-dom";
+import Header from './Header'; 
+import Blog from './Blog';
+import About from './About';
+import UserData from './userData';
+import {UserContext} from './UserContext';
+import TextChanger from './text/textChanger'; 
+import ToDoForm from './ToDoForm';
+
+import ToDoPage from "./TodoPage"; 
+import ToDoEdit from './ToDoEdit';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+
+
+const App = () => {
+    // const[count, setCount] = useState(0); 
+  
+    return (
+        // <div>
+        // {/* <p>{count}</p>
+        // <button onClick={() => setCount(count + 1)}>+</button>
+        // <button onClick={() => setCount(count - 1)}>-</button>
+        // <button onClick={() => setCount(0)}>Reset</button>
+        // <Header Name = "Henil" Age = "20" City = "Bilimora"/> */}
+        // <UserData/>
+        // {/* <Header/> */}
+        // </div>
+
+  <BrowserRouter>
+  <UserContext.Provider value={{ user: "Henil" }}>
+    <Routes>
+      <Route path="/" element={<Header />} />
+      <Route path="/Blog" element={<Blog />} />
+      <Route path="/About" element={<About />} />
+      <Route path="/userData" element={<UserData />} />
+      <Route path="/textChanger" element= {<TextChanger/>}/>
+      <Route path="/todoPage" element={<ToDoPage />} />
+      <Route path="/todoForm" element={<ToDoForm/>}/>
+      <Route path="/todo/edit/:id" element= {<ToDoEdit/>}/>
+    </Routes>
+  </UserContext.Provider>
+  </BrowserRouter>
+
+      ); 
+    }; 
+    
+export default App;
